@@ -1,0 +1,7 @@
+/target
+.env
+.classpath
+
+release.properties
+.gradle
+build
