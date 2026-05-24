@@ -1,7 +1,7 @@
 [versions]
 junit = "5.10.1"
 jackson-databind = "2.15.2"
-maven-publish-plugin = "0.28.0"
+maven-publish-plugin = "0.30.0"
 
 [libraries]
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }

@@ -15,7 +15,8 @@ fun getVersionFromGitTag(): String {
             throw GradleException("Git tag '$output' does not follow semantic versioning format (num.num.num)")
         }
     } else {
-        throw GradleException("No valid git tag found at HEAD")
+        // Fallback to 1.0.0 if no git tag found
+        return "1.0.0"
     }
 }
 

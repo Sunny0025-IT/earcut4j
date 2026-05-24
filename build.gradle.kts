@@ -4,6 +4,7 @@ plugins {
     java
     `java-library`
     alias(libs.plugins.maven.publish)
+    signing
 }
 
 apply(from = "version.gradle.kts")
@@ -13,6 +14,8 @@ java {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
     withSourcesJar()
+    // Temporarily disable javadoc jar to fix dependency issue
+    // withJavadocJar()
 }
 
 repositories {
@@ -25,6 +28,17 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+// Configure signing
+signing {
+    val privateKeyFile = file("/Volumes/DATA/MapVina/private-key.asc")
+    if (privateKeyFile.exists()) {
+        val privateKey = privateKeyFile.readText()
+        val password = project.findProperty("signing.password") as String? ?: System.getenv("SIGNING_PASSWORD")
+        val keyId = project.findProperty("signing.keyId") as String? ?: "8B10EF76"
+        useInMemoryPgpKeys(keyId, privateKey, password)
+    }
 }
 
 // Create a lazy version provider that only executes during publishing
@@ -42,31 +56,32 @@ mavenPublishing {
     publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
     signAllPublications()
 
-    coordinates("com.mapvina", "earcut4j", versionProvider.get())
+    coordinates("io.github.mapvina", "earcut4j", versionProvider.get())
 
     pom {
         name = "earcut4j"
         description = "A Java port of the earcut polygon triangulation library, based on the JavaScript version from @mapbox/earcut"
         inceptionYear = "2020"
-        url = "https://github.com/louwers/earcut4j/"
+        url = "https://github.com/mapvina/earcut4j"
         licenses {
             license {
                 name = "ISC License"
-                url = "https://github.com/louwers/earcut4j/blob/main/LICENSE"
-                distribution = "https://github.com/louwers/earcut4j/blob/main/LICENSE"
+                url = "https://github.com/mapvina/earcut4j/blob/main/LICENSE"
+                distribution = "https://github.com/mapvina/earcut4j/blob/main/LICENSE"
             }
         }
         developers {
             developer {
-                id = "louwers"
-                name = "Bart Louwers"
-                url = "https://github.com/louwers/"
+                id = "mapvina"
+                name = "MapVina"
+                email = "support@mapvina.com"
+                url = "https://mapvina.com"
             }
         }
         scm {
-            url = "https://github.com/louwers/earcut4j/"
-            connection = "scm:git:git://github.com/louwers/earcut4j.git"
-            developerConnection = "scm:git:ssh://git@github.com/louwers/earcut4j.git"
+            url = "https://github.com/mapvina/earcut4j"
+            connection = "scm:git:git://github.com/mapvina/earcut4j.git"
+            developerConnection = "scm:git:ssh://git@github.com/mapvina/earcut4j.git"
         }
     }
 }
