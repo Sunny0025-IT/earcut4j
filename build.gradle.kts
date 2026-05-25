@@ -62,12 +62,12 @@ mavenPublishing {
         name = "earcut4j"
         description = "A Java port of the earcut polygon triangulation library, based on the JavaScript version from @mapbox/earcut"
         inceptionYear = "2020"
-        url = "https://github.com/mapvina/earcut4j"
+        url = "https://github.io/github/mapvina/earcut4j"
         licenses {
             license {
                 name = "ISC License"
-                url = "https://github.com/mapvina/earcut4j/blob/main/LICENSE"
-                distribution = "https://github.com/mapvina/earcut4j/blob/main/LICENSE"
+                url = "https://github.io/github/mapvina/earcut4j/blob/main/LICENSE"
+                distribution = "https://github.io/github/mapvina/earcut4j/blob/main/LICENSE"
             }
         }
         developers {
@@ -79,9 +79,9 @@ mavenPublishing {
             }
         }
         scm {
-            url = "https://github.com/mapvina/earcut4j"
-            connection = "scm:git:git://github.com/mapvina/earcut4j.git"
-            developerConnection = "scm:git:ssh://git@github.com/mapvina/earcut4j.git"
+            url = "https://github.io/github/mapvina/earcut4j"
+            connection = "scm:git:git://github.io/github/mapvina/earcut4j.git"
+            developerConnection = "scm:git:ssh://git@github.io/github/mapvina/earcut4j.git"
         }
     }
 }

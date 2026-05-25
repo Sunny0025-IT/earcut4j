@@ -5,7 +5,7 @@
 
 ## earcut4j
 
-[![CI](https://github.com/louwers/earcut4j/actions/workflows/ci.yml/badge.svg)](https://github.com/louwers/earcut4j/actions/workflows/ci.yml) [![Maven Central Version](https://img.shields.io/maven-central/v/com.mapvina/earcut4j)](https://central.sonatype.com/artifact/com.mapvina/earcut4j) [![](https://img.shields.io/badge/Slack-%23mapvina-2EB67D?logo=slack)](https://slack.openstreetmap.us/)
+[![CI](https://github.com/louwers/earcut4j/actions/workflows/ci.yml/badge.svg)](https://github.com/louwers/earcut4j/actions/workflows/ci.yml) [![Maven Central Version](https://img.shields.io/maven-central/v/io.github.mapvina/earcut4j)](https://central.sonatype.com/artifact/io.github.mapvina/earcut4j) [![](https://img.shields.io/badge/Slack-%23mapvina-2EB67D?logo=slack)](https://slack.openstreetmap.us/)
 
 This triangulation library is based on the javascript version located in [@mapbox/earcut](https://github.com/mapbox/earcut). It is a fork of [earcut4j/earcut4j](https://github.com/earcut4j/earcut4j) now maintained as a [MapVina](https://mapvina.com/) project.
 
@@ -29,7 +29,7 @@ Download the latest version:
 
 ```XML
 <dependency>
-  <groupId>com.mapvina</groupId>
+  <groupId>io.github.mapvina</groupId>
   <artifactId>earcut4j</artifactId>
   <version>3.0.0</version>
 </dependency>
@@ -39,7 +39,7 @@ Download the latest version:
 
 ```groovy
 dependencies {
-  compile "com.mapvina:earcut4j:3.0.0"
+  compile "io.github.mapvina:earcut4j:3.0.0"
 }
 ```
 

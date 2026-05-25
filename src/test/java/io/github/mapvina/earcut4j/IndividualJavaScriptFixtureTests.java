@@ -1,4 +1,4 @@
-package com.mapvina.earcut4j;
+package io.github.mapvina.earcut4j;
 
 import java.io.IOException;
 import java.util.List;
